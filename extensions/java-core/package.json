@@ -1610,7 +1610,7 @@
   "devDependencies": {
     "@batlehub/java-rules": "workspace:*",
     "@types/mocha": "^10.0.10",
-    "@types/node": "^24.19.4",
+    "@types/node": "^26.6.11",
     "@types/vscode": "^1.96.0",
     "@vscode/test-cli": "^0.0.15",
     "@vscode/test-electron": "^3.1.0",

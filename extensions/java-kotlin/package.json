@@ -120,7 +120,7 @@
     "@batlehub/java-rules": "workspace:*"
   },
   "devDependencies": {
-    "@types/node": "^24.19.4",
+    "@types/node": "^26.6.11",
     "@types/vscode": "^1.96.0",
     "@vscode/vsce": "^4.1.1",
     "esbuild": "^0.25.0",
@@ -129,6 +129,6 @@
     "prettier": "^3.10.1",
     "typescript": "^7.0.2",
     "vitest": "^5.1.2",
-    "vscode-languageclient": "^11.0.1"
+    "vscode-languageclient": "^12.0.0"
   }
 }

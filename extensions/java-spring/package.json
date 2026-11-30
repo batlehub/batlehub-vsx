@@ -124,7 +124,7 @@
     "package": "node esbuild.mjs && vsce package --no-dependencies --skip-license -o java-spring.vsix"
   },
   "devDependencies": {
-    "@types/node": "^24.19.4",
+    "@types/node": "^26.6.11",
     "@types/vscode": "^1.96.0",
     "@vscode/vsce": "^4.1.1",
     "esbuild": "^0.25.0",
