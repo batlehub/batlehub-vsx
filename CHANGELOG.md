@@ -2,6 +2,13 @@
 All notable changes to this project will be documented in this file. See [conventional commits](https://www.conventionalcommits.org/) for commit guidelines.
 
 - - -
+## [v0.4.1](https://github.com/batleforc/batlehub-vsx/compare/v0.4.0..v0.4.1) - 1970-01-01
+### Package updates
+- [che-notify-v0.2.1](extensions/che-notify) bumped to [che-notify-v0.2.1](https://github.com/batleforc/batlehub-vsx/compare/che-notify-v0.2.0..che-notify-v0.2.1)
+### Global changes
+
+- - -
+
 ## [v0.4.0](https://github.com/batleforc/batlehub-vsx/compare/5c25707f02b1dba4fcc6e9f02c49c71fa3304488..v0.4.0) - 2026-11-26
 ### Package updates
 - [che-resources-v0.2.0](extensions/che-resources) bumped to [che-resources-v0.2.0](https://github.com/batleforc/batlehub-vsx/compare/che-resources-v0.1.0..che-resources-v0.2.0)

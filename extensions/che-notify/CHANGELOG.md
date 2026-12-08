@@ -2,6 +2,12 @@
 All notable changes to this project will be documented in this file. See [conventional commits](https://www.conventionalcommits.org/) for commit guidelines.
 
 - - -
+## che-notify-v0.2.1 - 2026-12-08
+#### Bug Fixes
+- (**che-notify**) give the panel back to the terminal after the boot - (8b7cea8) - Max Batleforc, *Claude Opus 5.5*
+
+- - -
+
 ## che-notify-v0.2.0 - 2026-11-26
 #### Features
 - edit che-notify - (e1ea8dd) - Max Batleforc
