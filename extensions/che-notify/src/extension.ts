@@ -71,8 +71,9 @@ function show(level: Level, message: string, actions: Action[]) {
   }
 }
 
-/** Resolve the bridge view; `quiet` closes the panel again once the bridge is live. */
+/** Resolve the bridge view; `quiet` hands the panel back to the terminal (or closes it) once the bridge is live. */
 function openBridge(quiet: boolean) {
+  if (quiet && bridge) return;
   autoResolvePending = quiet;
   void vscode.commands.executeCommand("cheNotify.osBridge.focus");
 }
@@ -188,10 +189,12 @@ export function activate(context: vscode.ExtensionContext) {
           view.onDidDispose(() => (bridge = undefined));
           if (autoResolvePending) {
             autoResolvePending = false;
-            setTimeout(
-              () => void vscode.commands.executeCommand("workbench.action.closePanel"),
-              1500,
-            );
+            // Focusing the bridge swapped the panel off the terminal: put it back, close otherwise.
+            setTimeout(() => {
+              const terminal = vscode.window.activeTerminal;
+              if (terminal) terminal.show();
+              else void vscode.commands.executeCommand("workbench.action.closePanel");
+            }, 1500);
           }
         },
       },
