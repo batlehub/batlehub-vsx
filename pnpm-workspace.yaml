@@ -23,6 +23,9 @@ overrides:
   "brace-expansion@5": "^5.0.12"
   # vite's postcss and vue's compiler resolve source-map-js 1.2.1; 1.2.2 fixes it.
   source-map-js: ">=1.2.2"
+  # @vscode/test-cli's foreground-child resolved cross-spawn 7.0.6; three advisories of 2026-11
+  # (GHSA-ghv9-86vm-4v8m, -m6qr-m48x-3xhh, -w3gc-668g-rf8f) are fixed in 7.1.1, inside its ^7 range.
+  "cross-spawn@7": "^7.1.1"
   # Outside their parent's range, each proven by the step that runs it.
   # vsce 4 declares minimatch ^10; 10.x carries GHSA-g3hv-75wg-m249 (fixed in 11.0.1), the API
   # vsce uses is unchanged — `task ext:package` packages every extension on it.
