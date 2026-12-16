@@ -2,6 +2,12 @@
 All notable changes to this project will be documented in this file. See [conventional commits](https://www.conventionalcommits.org/) for commit guidelines.
 
 - - -
+## che-clipboard-v0.1.0 - 2026-12-16
+#### Features
+- (**che-clipboard**) paste a file or an image into the terminal - (dd11c17) - Max Batleforc, *Claude Opus 5.5*
+
+- - -
+
 ## che-clipboard-v0.0.2 - 2026-11-26
 #### Miscellaneous Chores
 - (**deps**) update dev dependencies, majors included - (6cd4bb6) - Max Batleforc, *Claude Opus 5.5*

@@ -2,6 +2,17 @@
 All notable changes to this project will be documented in this file. See [conventional commits](https://www.conventionalcommits.org/) for commit guidelines.
 
 - - -
+## [v0.5.0](https://github.com/batleforc/batlehub-vsx/compare/81fa2db09c134bedcc678d4778af8ed79140472e..v0.5.0) - 2026-12-16
+### Package updates
+- [che-clipboard-v0.1.0](extensions/che-clipboard) bumped to [che-clipboard-v0.1.0](https://github.com/batleforc/batlehub-vsx/compare/che-clipboard-v0.0.2..che-clipboard-v0.1.0)
+### Global changes
+#### Features
+- (**che-clipboard**) paste a file or an image into the terminal - ([dd11c17](https://github.com/batleforc/batlehub-vsx/commit/dd11c173828897a6c256bc518390cffbb0c3ad6a)) - Max Batleforc, Claude Opus 5.5
+#### Miscellaneous Chores
+- (**deps**) lift cross-spawn to 7.1.1 for the 2026-11 advisories - ([81fa2db](https://github.com/batleforc/batlehub-vsx/commit/81fa2db09c134bedcc678d4778af8ed79140472e)) - Max Batleforc, Claude Opus 5.5
+
+- - -
+
 ## [v0.4.1](https://github.com/batleforc/batlehub-vsx/compare/v0.4.0..v0.4.1) - 1970-01-01
 ### Package updates
 - [che-notify-v0.2.1](extensions/che-notify) bumped to [che-notify-v0.2.1](https://github.com/batleforc/batlehub-vsx/compare/che-notify-v0.2.0..che-notify-v0.2.1)
