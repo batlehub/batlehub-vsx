@@ -1,7 +1,7 @@
 {
   "name": "che-clipboard",
   "displayName": "Che Clipboard",
-  "description": "pbcopy, pbpaste and xclip in the integrated terminal, backed by the editor's clipboard, for pods and containers that have no clipboard of their own.",
+  "description": "pbcopy, pbpaste and xclip in the integrated terminal, backed by the editor's clipboard, and files or images pasted into it, for pods and containers that have no clipboard of their own.",
   "version": "0.0.2",
   "publisher": "batlehub",
   "license": "Apache-2.0",
@@ -22,7 +22,8 @@
     "clipboard",
     "pbcopy",
     "xclip",
-    "terminal"
+    "terminal",
+    "image"
   ],
   "extensionKind": [
     "workspace"
@@ -37,7 +38,36 @@
     },
     "virtualWorkspaces": true
   },
-  "contributes": {},
+  "contributes": {
+    "commands": [
+      {
+        "command": "cheClipboard.pasteFiles",
+        "title": "Paste File or Image into Terminal",
+        "category": "Che Clipboard"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "cheClipboard.pasteFiles",
+        "key": "ctrl+alt+v",
+        "mac": "cmd+alt+v",
+        "when": "terminalFocus"
+      }
+    ],
+    "menus": {
+      "terminal/context": [
+        {
+          "command": "cheClipboard.pasteFiles",
+          "group": "9_cutcopypaste"
+        }
+      ]
+    },
+    "configurationDefaults": {
+      "terminal.integrated.commandsToSkipShell": [
+        "cheClipboard.pasteFiles"
+      ]
+    }
+  },
   "scripts": {
     "build": "node esbuild.mjs",
     "watch": "node esbuild.mjs --watch",

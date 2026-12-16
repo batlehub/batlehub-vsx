@@ -25,6 +25,24 @@ Each shim runs a tiny node client with the extension host's own node, so
 nothing has to be installed in the container. The shims live in
 `$TMPDIR/che-clipboard-<uid>/`, mode 0700, next to the socket.
 
+## Files and images
+
+The terminal's own paste carries text only, and so does the editor's clipboard
+API, so an image or a file copied on your machine never reaches the pod that
+way. **Che Clipboard: Paste File or Image into Terminal**
+(<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>V</kbd> in a terminal, or the terminal's
+context menu) opens a small page in the editor: paste the image or the file
+there with <kbd>Ctrl</kbd>+<kbd>V</kbd>, drop it, or pick it. It is written to
+`$TMPDIR/che-clipboard-<uid>/pastes/` and its path, quoted, is typed (not run)
+into the terminal the command came from. Claude Code takes an image path in its
+prompt as the image.
+
+The keybinding reaches the editor because the extension adds the command to
+`terminal.integrated.commandsToSkipShell` by default; a list of your own in
+that setting replaces it, so add `cheClipboard.pasteFiles` to yours.
+
+Pasted files are never cleaned up: they live in the pod's temporary directory.
+
 ## What to expect in a browser
 
 The write goes through `navigator.clipboard.writeText`, which the browser
@@ -40,5 +58,8 @@ yet; the editor marks them with a relaunch hint.
 
 `wl-copy`/`wl-paste` and `xsel`: Claude Code only reaches for them when
 `WAYLAND_DISPLAY` is set, or when `xclip` is missing, neither of which is the
-case once this extension is installed. Images: the editor's clipboard API is
-text only.
+case once this extension is installed. An image read straight from the
+clipboard by `xclip -t image/… -o` (Claude Code's own <kbd>Ctrl</kbd>+<kbd>V</kbd>):
+the editor's clipboard API is text only, and a page may only read an image
+from the clipboard while it has the focus, which the terminal holds; use the
+paste command above.

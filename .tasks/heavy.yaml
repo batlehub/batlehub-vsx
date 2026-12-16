@@ -40,6 +40,11 @@ tasks:
     cmds:
       - HEAVY_ONLY=resources bash tests/heavy/view.sh
 
+  view:clipboard:
+    desc: "Only the clipboard half: che-clipboard in the real editor - an image pasted and a file dropped into the paste webview, their paths typed into the terminal (no BatleHub, no Postgres)"
+    cmds:
+      - HEAVY_ONLY=clipboard bash tests/heavy/view.sh
+
   view:seasons:
     desc: "Only the seasons half (RFC 0019): batlehub-seasons paints the chrome for a one-day window covering today, then the palette command puts everything back (no BatleHub, no Postgres)"
     cmds:

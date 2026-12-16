@@ -67,7 +67,7 @@
 # when one exists) or BATLEHUB_BIN + BATLEHUB_CLI (release binaries,
 # `task hub:install`); HEAVY_PORT, HEAVY_EDITOR_PORT, VSCODE_VERSION
 # (1.136.1), WEEBO_VERSION (0.5.0), CDP_URL (http://127.0.0.1:9222),
-# HEAVY_ONLY=marketplace|broker|java|registry|seasons|quarkus|spring|sonar|kotlin|resources, REDHAT_JAVA_VERSION (1.56.0,
+# HEAVY_ONLY=marketplace|broker|java|registry|seasons|quarkus|spring|sonar|kotlin|resources|clipboard, REDHAT_JAVA_VERSION (1.56.0,
 # decision 8).
 set -euo pipefail
 
@@ -156,7 +156,7 @@ cleanup() {
 trap cleanup EXIT
 
 REDHAT_JAVA_VERSION="${REDHAT_JAVA_VERSION:-1.56.0}"
-NEED_HUB=1; [[ "$ONLY" == "java" || "$ONLY" == "seasons" || "$ONLY" == "quarkus" || "$ONLY" == "spring" || "$ONLY" == "sonar" || "$ONLY" == "kotlin" || "$ONLY" == "resources" ]] && NEED_HUB=0
+NEED_HUB=1; [[ "$ONLY" == "java" || "$ONLY" == "seasons" || "$ONLY" == "quarkus" || "$ONLY" == "spring" || "$ONLY" == "sonar" || "$ONLY" == "kotlin" || "$ONLY" == "resources" || "$ONLY" == "clipboard" ]] && NEED_HUB=0
 [[ "$NEED_HUB" == 0 || -n "${DATABASE_URL:-}" ]] || fail "DATABASE_URL is required (the Postgres sidecar: postgresql://batlehub:changeme@127.0.0.1:5432/batlehub)"
 command -v node >/dev/null || fail "node is required"
 command -v python3 >/dev/null || fail "python3 is required"
@@ -1291,6 +1291,41 @@ if [[ "$ONLY" == "all" || "$ONLY" == "resources" ]]; then
     "the Memory row is not marked over its threshold, or the activity bar has no badge: $(field "$R_" view | cut -c1-900)"
   log "RESOURCES-VIEW-OK ($(field "$R_" view | python3 -c 'import json,sys;print(", ".join(r["label"] for r in json.load(sys.stdin)["rows"]))'); Memory marked, badge $(field "$R_" view | python3 -c 'import json,sys;print(json.load(sys.stdin)["badge"])'))"
   log "RESOURCES-OK"
+fi
+
+# ---- 12. The clipboard half (che-clipboard) ------------------------------
+if [[ "$ONLY" == "all" || "$ONLY" == "clipboard" ]]; then
+  log "Clipboard half: che-clipboard in the real editor - an image pasted and a file dropped into the paste webview, their paths typed into the terminal"
+  (cd "$REPO/extensions/che-clipboard" && pnpm run package >>"$HEAVY_WORK/package.log" 2>&1) \
+    || { tail -20 "$HEAVY_WORK/package.log" >&2; fail "packaging che-clipboard failed"; }
+  CLIP_VSIX="$REPO/extensions/che-clipboard/che-clipboard.vsix"
+  [[ -s "$CLIP_VSIX" ]] || fail "no $CLIP_VSIX"
+  log "PACKAGE-OK (che-clipboard $(stat -c %s "$CLIP_VSIX") bytes)"
+  INSTALL_VSIX=("$CLIP_VSIX")
+  CWS="$HEAVY_WORK/clipboard-ws"
+  mkdir -p "$CWS"
+  EDITOR_FOLDER="$CWS"
+  start_editor "$HEAVY_WORK/editor-clipboard" '{ "workbench.startupEditor": "none", "security.workspace.trust.enabled": false, "extensions.ignoreRecommendations": true, "terminal.integrated.gpuAcceleration": "off" }'
+  log "Editor (VS Code $VSCODE_VERSION, web) at http://127.0.0.1:$EDITOR_PORT, folder $CWS"
+  DUMP_ON_FAIL="$HEAVY_WORK/editor-clipboard"; DUMP_JSONL="$HEAVY_WORK/clipboard.jsonl"
+  node tests/heavy/clipboard.mjs --url "http://127.0.0.1:$EDITOR_PORT/?folder=$CWS" --shots "$HEAVY_WORK/shots" --cdp "$CDP_URL" \
+    >"$HEAVY_WORK/clipboard.jsonl" 2>"$HEAVY_WORK/clipboard.jsonl.err" \
+    || { cat "$HEAVY_WORK/clipboard.jsonl.err" >&2; cat "$HEAVY_WORK/clipboard.jsonl" >&2; fail "the clipboard driver failed"; }
+  stop_editor
+  cat "$HEAVY_WORK/clipboard.jsonl" >>"$LOG"
+  C_="$HEAVY_WORK/clipboard.jsonl"
+  # The path typed into the terminal, quoted, and the file it names holding the bytes the page sent.
+  landed() { echo "__import__('re').search(r\"'(/[^']*$1)'\", ' '.join(d['rows'])) and open(__import__('re').search(r\"'(/[^']*$1)'\", ' '.join(d['rows']))[1], 'rb').read() == bytes(d['bytes'])"; }
+  # key: the terminal hands Ctrl+Alt+V to the editor only because the command is in commandsToSkipShell (configurationDefaults).
+  assert_json "$C_" pasted "d['key']" "Ctrl+Alt+V in the terminal went to the shell, not the command (the palette had to open the webview): $(field "$C_" pasted | cut -c1-600)"
+  assert_json "$C_" pasted "d['webview'] and d['closed']" "the paste webview never opened, or it stayed open after the paste: $(field "$C_" pasted | cut -c1-600)"
+  assert_json "$C_" pasted "not d['timedOut'] and $(landed '-image\.png')" \
+    "the pasted image's path never reached the terminal, or the file it names is not the image: $(field "$C_" pasted | cut -c1-600)"
+  log "CLIPBOARD-PASTE-OK (an image pasted in the webview, written in the pod, its quoted path in the terminal)"
+  assert_json "$C_" dropped "d['webview'] and d['closed'] and not d['timedOut'] and $(landed '-my_notes\.txt')" \
+    "the dropped file's path never reached the terminal, or the file it names is not the one dropped: $(field "$C_" dropped | cut -c1-600)"
+  log "CLIPBOARD-DROP-OK (a file dropped, its name made shell-safe, its path in the terminal)"
+  log "CLIPBOARD-OK"
 fi
 
 log "ALL-OK — screenshots in $HEAVY_WORK/shots, logs in $HEAVY_WORK"

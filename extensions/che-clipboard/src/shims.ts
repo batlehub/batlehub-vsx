@@ -68,7 +68,7 @@ if (mode === "copy") process.stdin.pipe(c);
 else c.end();
 `;
 
-const sq = (s: string) => `'${s.replace(/'/g, "'\\''")}'`;
+export const sq = (s: string) => `'${s.replace(/'/g, "'\\''")}'`;
 
 /**
  * `env` is what the node needs and a terminal does not have: che-code's node
