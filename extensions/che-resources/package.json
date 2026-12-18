@@ -136,13 +136,13 @@
     "package": "node esbuild.mjs && vsce package --no-dependencies --skip-license -o che-resources.vsix"
   },
   "devDependencies": {
-    "@types/node": "^24.19.4",
+    "@types/node": "^26.6.11",
     "@types/vscode": "^1.96.0",
     "@vscode/vsce": "^4.1.1",
     "esbuild": "^0.25.0",
     "ovsx": "^1.4.0",
-    "oxlint": "^1.95.0",
-    "prettier": "^3.10.1",
+    "oxlint": "^1.96.0",
+    "prettier": "^3.10.2",
     "typescript": "^7.0.2",
     "vitest": "^5.1.2"
   }
